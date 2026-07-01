@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="id">
+<head><script>window["codeletBootstrap"]=JSON.parse('{"A":"A","B":"20260701-05-1ec4861"}');</script><script src="/_sdk/f432b76fb310b513.telemetry_sdk.js" integrity="sha512-9FJQ55EKmmqhyyik8BhrMVfm0+iYYfb8uOlRsjtkxJMEI97qOVEI4PnHohDjQAtvAep0IOEpdQ64eki0sz62ug=="></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Absensi Digital Siswa</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Baloo+2:wght@500;600;700&display=swap" rel="stylesheet">
+<script src="/_sdk/0179d719c431a79e.data_sdk.js" integrity="sha512-OsRvJkI5GkC3MJQcgotQYotpzrMSX415GiKKgvYdxQEEkzD/fdchShO2FMSy0PJr/tiINMXOk5Vl2zAgg6bUiA=="></script>
+<style>
+body { font-family:'Fredoka',sans-serif; }
+.display-font { font-family:'Baloo 2',sans-serif; }
+.tab-btn.active { background:#fff; box-shadow:0 4px 12px rgba(0,0,0,.08); }
+.mark-cell { width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-weight:600;transition:.15s; }
+.mark-h{background:#d1fae5;color:#047857;}
+.mark-s{background:#fef3c7;color:#b45309;}
+.mark-i{background:#dbeafe;color:#1d4ed8;}
+.mark-a{background:#fee2e2;color:#b91c1c;}
+.mark-blank{background:#f1f5f9;color:#cbd5e1;}
+/* Motif polkadot + kotak + garis untuk latar seluruh halaman */
+.bg-motif {
+background-image:
+radial-gradient(circle, rgba(236,72,153,0.10) 3px, transparent 3px),
+radial-gradient(circle, rgba(124,58,237,0.08) 3px, transparent 3px),
+linear-gradient(rgba(99,102,241,0.05) 1px, transparent 1px),
+linear-gradient(90deg, rgba(99,102,241,0.05) 1px, transparent 1px);
+background-size: 40px 40px, 40px 40px, 40px 40px, 40px 40px;
+background-position: 0 0, 20px 20px, 0 0, 0 0;
+}
+@media print {
+.no-print{display:none!important;}
+#view-recap{display:block!important;}
+@page{size:landscape;}
+}
+.soft-card{border:2px solid #e0e7f0;border-radius:20px;background:#fff;}
+</style>
+<script src="/_sdk/0b3af1c300e720aa.resizing_sdk.js" type="text/javascript" integrity="sha512-nX1P6oXZmEY5wCI2lUVg3BwKu1cr0yi+ZpXgZ0Yn90vkSwvpmyzBMvOyD6VLJUtBwFI2dSrw1b6OvORxSggw3w=="></script>
+</head>
+<body data-template-id="__page-root" class="min-h-screen w-full text-slate-700 bg-motif">
+<header class="no-print w-full sticky top-0 z-20 backdrop-blur bg-white/70 border-b border-white/60">
+<div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center gap-3 justify-between">
+<div class="flex items-center gap-2"><i data-lucide="notebook-pen" class="text-pink-400"></i> <span data-template-id="app-brand" class="canva-text display-font text-lg"></span>
+</div>
+<nav class="flex gap-2 bg-white/50 p-1 rounded-full"><button data-template-id="nav-cover" class="canva-button tab-btn active px-4 py-2 rounded-full text-sm" onclick="showView('cover',this)"></button> <button data-template-id="nav-daily" class="canva-button tab-btn px-4 py-2 rounded-full text-sm" onclick="showView('daily',this)"></button> <button data-template-id="nav-recap" class="canva-button tab-btn px-4 py-2 rounded-full text-sm" onclick="showView('recap',this)"></button>
+</nav>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-4 py-6"><!-- ============ COVER ============ -->
+<section id="view-cover">
+<div class="soft-card overflow-hidden">
+<div class="grid md:grid-cols-2 gap-0">
+<div class="p-8 flex flex-col gap-6 items-center text-center justify-center" style="background:linear-gradient(135deg,#eef4ff,#f7f0ff);"><img data-template-id="school-logo" loading="lazy" class="canva-image w-20 h-20 object-cover rounded-2xl border-2 border-white shadow">
+<h1 data-template-id="cover-title" class="canva-text display-font leading-tight"></h1>
+</div>
+<div class="relative min-h-[220px]"><img data-template-id="cover-illustration" loading="lazy" class="canva-image w-full h-full object-cover">
+</div>
+</div>
+<div class="p-6 md:p-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<div class="p-4 rounded-2xl" style="background:#eafaf1;"><label data-template-id="label-school" for="f-school" class="canva-text block text-xs mb-1"></label> <input id="f-school" class="w-full bg-white/70 rounded-lg px-3 py-2 text-sm outline-none" placeholder="SD ...">
+</div>
+<div class="p-4 rounded-2xl" style="background:#fdf2e9;"><label data-template-id="label-year" for="f-year" class="canva-text block text-xs mb-1"></label> <input id="f-year" value="2026/2027" class="w-full bg-white/70 rounded-lg px-3 py-2 text-sm outline-none">
+</div>
+<div class="p-4 rounded-2xl" style="background:#eef4ff;"><label data-template-id="label-semester" for="f-sem" class="canva-text block text-xs mb-1"></label> <input id="f-sem" class="w-full bg-white/70 rounded-lg px-3 py-2 text-sm outline-none" placeholder="Ganjil / Genap">
+</div>
+<div class="p-4 rounded-2xl" style="background:#f7f0ff;"><label data-template-id="label-teacher" for="f-teacher" class="canva-text block text-xs mb-1"></label> <input id="f-teacher" class="w-full bg-white/70 rounded-lg px-3 py-2 text-sm outline-none" placeholder="Nama Guru">
+</div>
+<div class="p-4 rounded-2xl" style="background:#fff0f3;"><label data-template-id="label-class" for="f-class" class="canva-text block text-xs mb-1"></label> <input id="f-class" class="w-full bg-white/70 rounded-lg px-3 py-2 text-sm outline-none" placeholder="Kelas ...">
+</div>
+<div class="p-4 rounded-2xl" style="background:#eafaf1;"><label data-template-id="label-total" for="f-total" class="canva-text block text-xs mb-1"></label> <input id="f-total" type="number" class="w-full bg-white/70 rounded-lg px-3 py-2 text-sm outline-none" placeholder="18">
+</div>
+<div class="p-4 rounded-2xl" style="background:#eef4ff;"><label data-template-id="label-male" for="f-male" class="canva-text block text-xs mb-1"></label> <input id="f-male" type="number" class="w-full bg-white/70 rounded-lg px-3 py-2 text-sm outline-none" placeholder="0">
+</div>
+<div class="p-4 rounded-2xl" style="background:#fff0f3;"><label data-template-id="label-female" for="f-female" class="canva-text block text-xs mb-1"></label> <input id="f-female" type="number" class="w-full bg-white/70 rounded-lg px-3 py-2 text-sm outline-none" placeholder="0">
+</div>
+</div>
+</div><!-- Apresiasi -->
+<div class="soft-card p-6 mt-6 mb-6 bg-gradient-to-r from-amber-50 to-yellow-50 border-2 border-amber-200">
+<h2 data-template-id="star-title" class="canva-text display-font mb-4"></h2>
+<div id="star-container" class="flex flex-wrap gap-4"></div>
+</div>
+<div class="grid md:grid-cols-2 gap-6 mt-6">
+<div class="soft-card p-6">
+<h2 data-template-id="calendar-title" class="canva-text display-font mb-3"></h2>
+<div id="calendar" class="text-sm"></div>
+</div>
+<div class="soft-card p-6">
+<h2 data-template-id="holiday-title" class="canva-text display-font mb-3"></h2>
+<ul id="holiday-list" class="space-y-2 text-sm max-h-72 overflow-auto pr-2"></ul>
+</div>
+</div><!-- Schedule -->
+<div class="soft-card p-6 mt-6 overflow-x-auto">
+<h2 data-template-id="schedule-title" class="canva-text display-font mb-4"></h2>
+<table class="w-full text-sm border-collapse min-w-[640px]">
+<thead>
+<tr>
+<th data-template-id="sched-col-1" class="canva-text p-2 rounded-l-lg" style="background:#eef4ff;"></th>
+<th data-template-id="sched-col-2" class="canva-text p-2" style="background:#eafaf1;"></th>
+<th data-template-id="sched-col-3" class="canva-text p-2" style="background:#fdf2e9;"></th>
+<th data-template-id="sched-col-4" class="canva-text p-2" style="background:#f7f0ff;"></th>
+<th data-template-id="sched-col-5" class="canva-text p-2" style="background:#fff0f3;"></th>
+<th data-template-id="sched-col-6" class="canva-text p-2" style="background:#eafaf1;"></th>
+<th data-template-id="sched-col-7" class="canva-text p-2 rounded-r-lg" style="background:#eef4ff;"></th>
+</tr>
+</thead>
+<tbody id="schedule-body"></tbody>
+</table>
+</div>
+</section><!-- ============ DAILY ============ -->
+<section id="view-daily" class="hidden">
+<div class="soft-card p-6">
+<div class="flex flex-wrap items-end gap-4 mb-5">
+<div><label data-template-id="daily-month-label" for="d-month" class="canva-text block text-xs mb-1"></label> <select id="d-month" class="rounded-lg border border-slate-200 px-3 py-2 text-sm"></select>
+</div>
+<div><label data-template-id="daily-day-label" for="d-day" class="canva-text block text-xs mb-1"></label> <select id="d-day" class="rounded-lg border border-slate-200 px-3 py-2 text-sm"></select>
+</div>
+<div class="flex gap-2 text-xs items-center flex-wrap"><span class="mark-cell mark-h">.</span><span>Hadir</span> <span class="mark-cell mark-s">s</span><span>Sakit</span> <span class="mark-cell mark-i">i</span><span>Izin</span> <span class="mark-cell mark-a">a</span><span>Alfa</span>
+</div>
+</div>
+<div id="daily-save-status" class="text-xs text-emerald-600 mb-3 h-4"></div>
+<div class="overflow-x-auto">
+<table class="w-full text-sm border-collapse">
+<thead>
+<tr class="text-left" style="background:#f8fafc;">
+<th data-template-id="dh-no" class="canva-text p-2"></th>
+<th data-template-id="dh-name" class="canva-text p-2"></th>
+<th data-template-id="dh-jk" class="canva-text p-2"></th>
+<th data-template-id="dh-nisn" class="canva-text p-2"></th>
+<th data-template-id="dh-status" class="canva-text p-2"></th>
+</tr>
+</thead>
+<tbody id="daily-body"></tbody>
+</table>
+</div>
+</div>
+<div class="soft-card p-6 mt-6">
+<h2 data-template-id="prayer-title" class="canva-text display-font mb-3"></h2>
+<div id="prayer-times" class="grid sm:grid-cols-5 gap-3 text-center text-sm"></div>
+</div>
+<div class="grid sm:grid-cols-4 gap-4 mt-6">
+<div class="soft-card p-4 text-center" style="background:#eafaf1;">
+<p data-template-id="sum-hadir-label" class="canva-text text-xs"></p>
+<p id="sum-hadir" class="display-font text-2xl text-emerald-600">0</p>
+</div>
+<div class="soft-card p-4 text-center" style="background:#dbeafe;">
+<p data-template-id="sum-izin-label" class="canva-text text-xs"></p>
+<p id="sum-izin" class="display-font text-2xl text-blue-600">0</p>
+</div>
+<div class="soft-card p-4 text-center" style="background:#fef3c7;">
+<p data-template-id="sum-sakit-label" class="canva-text text-xs"></p>
+<p id="sum-sakit" class="display-font text-2xl text-amber-600">0</p>
+</div>
+<div class="soft-card p-4 text-center" style="background:#fee2e2;">
+<p data-template-id="sum-alfa-label" class="canva-text text-xs"></p>
+<p id="sum-alfa" class="display-font text-2xl text-red-600">0</p>
+</div>
+</div>
+<div class="soft-card p-6 mt-6">
+<h2 data-template-id="chart-title" class="canva-text display-font mb-4"></h2>
+<div id="chart" class="flex items-end gap-3 h-40"></div>
+</div>
+</section><!-- ============ RECAP ============ -->
+<section id="view-recap" class="hidden">
+<div class="flex flex-wrap items-center justify-between gap-3 mb-4 no-print">
+<div><label data-template-id="recap-month-label" for="r-month" class="canva-text block text-xs mb-1"></label> <select id="r-month" class="rounded-lg border border-slate-200 px-3 py-2 text-sm"></select>
+</div>
+<div class="flex gap-2"><button data-template-id="btn-print" class="canva-button px-4 py-2 rounded-full text-sm" onclick="window.print()"></button> <button data-template-id="btn-download" class="canva-button px-4 py-2 rounded-full text-sm" onclick="downloadCSV()"></button>
+</div>
+</div>
+<div class="soft-card p-4 overflow-x-auto bg-white">
+<h2 data-template-id="recap-title" class="canva-text display-font mb-3"></h2>
+<table class="text-xs border-collapse w-full min-w-[1100px]">
+<thead id="recap-head"></thead>
+<tbody id="recap-body"></tbody>
+</table>
+</div>
+</section>
+</main>
+<footer class="no-print w-full py-6 text-center text-xs text-slate-400"><span data-template-id="footer-text" class="canva-text"></span>
+</footer>
+<template id="schedule-row-template">
+<tr class="text-center">
+<td class="p-1"><input class="w-full text-center bg-transparent px-1 py-1 text-sm outline-none border-b border-dashed border-slate-200"></td>
+<td class="p-1"><input class="w-full text-center bg-transparent px-1 py-1 text-sm outline-none border-b border-dashed border-slate-200"></td>
+<td class="p-1"><input class="w-full text-center bg-transparent px-1 py-1 text-sm outline-none border-b border-dashed border-slate-200"></td>
+<td class="p-1"><input class="w-full text-center bg-transparent px-1 py-1 text-sm outline-none border-b border-dashed border-slate-200"></td>
+<td class="p-1"><input class="w-full text-center bg-transparent px-1 py-1 text-sm outline-none border-b border-dashed border-slate-200"></td>
+<td class="p-1"><input class="w-full text-center bg-transparent px-1 py-1 text-sm outline-none border-b border-dashed border-slate-200"></td>
+<td class="p-1"><input class="w-full text-center bg-transparent px-1 py-1 text-sm outline-none border-b border-dashed border-slate-200"></td>
+</tr>
+</template>
+<script src="/_sdk/a57e1ce6823cfcdc.editing_sdk.js" integrity="sha512-kNK9Lfxs3JxWT717gHDYE+wlveaAj/VZXdy7sZdJAoa7Ps3DhgunLxr4od2Pr1ZqeSpJV2bST0X2ZhdP0AnInQ=="></script>
+<script>
+const MONTHS = ["Juli","Agustus","September","Oktober","November","Desember","Januari","Februari","Maret","April","Mei","Juni"];
+const students = [
+{no:1,name:"Ahmad Fauzan",nisn:"100000000001",jk:"L"},{no:2,name:"Aisyah Putri",nisn:"100000000002",jk:"P"},
+{no:3,name:"Alvaro Pratama",nisn:"100000000003",jk:"L"},{no:4,name:"Bintang Ramadhan",nisn:"100000000004",jk:"L"},
+{no:5,name:"Citra Aulia",nisn:"100000000005",jk:"P"},{no:6,name:"Daffa Prakoso",nisn:"100000000006",jk:"L"},
+{no:7,name:"Farel Akbar",nisn:"100000000007",jk:"L"},{no:8,name:"Intan Safira",nisn:"100000000008",jk:"P"},
+{no:9,name:"Kayla Zahra",nisn:"100000000009",jk:"P"},{no:10,name:"Muhammad Rafi",nisn:"100000000010",jk:"L"},
+{no:11,name:"Nabila Azzahra",nisn:"100000000011",jk:"P"},{no:12,name:"Nayla Humaira",nisn:"100000000012",jk:"P"},
+{no:13,name:"Rizky Maulana",nisn:"100000000013",jk:"L"},{no:14,name:"Salsaabila Putri",nisn:"100000000014",jk:"P"},
+{no:15,name:"Syifa Nurhaliza",nisn:"100000000015",jk:"P"},{no:16,name:"Zidan Alfarizi",nisn:"100000000016",jk:"L"},
+{no:17,name:"Zahra Khairunnisa",nisn:"100000000017",jk:"P"},{no:18,name:"Yusuf Ramadhan",nisn:"100000000018",jk:"L"}
+];
+const holidays = [
+{d:"17 Agu 2026",n:"Hari Kemerdekaan RI 🇮🇩"},
+{d:"26 Agu 2026",n:"Tahun Baru Islam 1448 H 🌙"},
+{d:"5 Nov 2026",n:"Maulid Nabi Muhammad SAW"},
+{d:"25 Des 2026",n:"Hari Natal"},
+{d:"1 Jan 2027",n:"Tahun Baru Masehi"},
+{d:"17 Feb 2027",n:"Tahun Baru Imlek"},
+{d:"19 Mar 2027",n:"Isra Miraj"},
+{d:"20 Mar 2027",n:"Awal Ramadhan (perkiraan)"},
+{d:"19 Apr 2027",n:"Hari Raya Idul Fitri 1448 H 🕌"},
+{d:"1 Mei 2027",n:"Hari Buruh"},
+{d:"2 Mei 2027",n:"Hari Pendidikan Nasional"},
+{d:"1 Jun 2027",n:"Hari Lahir Pancasila"}
+];
+const YEAR_LABEL = "2026/2027";
+let records = [];
+let currentMonth = MONTHS[0];
+let currentDay = "1";
+
+function showView(v, btn){
+['cover','daily','recap'].forEach(x=>document.getElementById('view-'+x).classList.toggle('hidden', x!==v));
+document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+if(btn) btn.classList.add('active');
+}
+
+function findRec(nisn,day,month){ return records.find(r=>r.student_nisn===nisn&&r.date===String(day)&&r.month===month&&r.year===YEAR_LABEL); }
+
+function statusClass(st){return st==='h'?'mark-h':st==='s'?'mark-s':st==='i'?'mark-i':st==='a'?'mark-a':'mark-blank';}
+function statusChar(st){return st==='h'?'.':st==='s'?'s':st==='i'?'i':st==='a'?'a':'';}
+
+// ---- Calendar ----
+function renderCalendar(){
+const el=document.getElementById('calendar');
+const now=new Date();
+const y=now.getFullYear(), m=now.getMonth();
+const first=new Date(y,m,1).getDay();
+const days=new Date(y,m+1,0).getDate();
+const monthName=now.toLocaleDateString('id-ID',{month:'long',year:'numeric'});
+let html=<p class="font-semibold mb-2 text-center"&gt;${monthName}</p><div class="grid grid-cols-7 gap-1 text-center">; ['M','S','S','R','K','J','S'].forEach(d=&gt;html+=<div class="text-[10px] text-slate-400">${d}&lt;/div>);
+for(let i=0;i<first;i++) html+='<div></div>';
+for(let d=1;d<=days;d++){
+const dayOfWeek=new Date(y,m,d).getDay();
+const isWeekendDay=dayOfWeek===0||dayOfWeek===6;
+const isHolidayDay=isHoliday(d,MONTHS[m]);
+const isSpecial=isWeekendDay||isHolidayDay;
+const today=d===now.getDate();
+const bgClass=isSpecial?'bg-red-200 text-red-800 font-semibold':today?'bg-pink-300 text-white font-semibold':'';
+html+=<div class="py-1 rounded ${bgClass}">${d}&lt;/div>;
+}
+html+='</div>';
+el.innerHTML=html;
+}
+function renderHolidays(){
+document.getElementById('holiday-list').innerHTML=holidays.map(h=>
+<li class="flex items-center gap-2"&gt;&lt;span class="w-2 h-2 rounded-full bg-pink-300"&gt;&lt;/span&gt;&lt;span class="font-medium"&gt;${h.d}</span><span class="text-slate-500">— ${h.n}&lt;/span&gt;&lt;/li>).join('');
+}
+function renderSchedule(){
+const tb=document.getElementById('schedule-body');
+const tpl=document.getElementById('schedule-row-template');
+for(let i=0;i<15;i++) tb.appendChild(tpl.content.cloneNode(true));
+}
+
+// ---- Selects ----
+function fillMonthSelects(){
+[document.getElementById('d-month'),document.getElementById('r-month')].forEach(sel=>{
+sel.innerHTML=MONTHS.map(m=><option&gt;${m}</option>).join(''); }); const dd=document.getElementById('d-day'); dd.innerHTML=Array.from({length:31},(_,i)=><option>${i+1}&lt;/option>).join('');
+}
+
+// ---- Daily table ----
+function renderDaily(){
+const tb=document.getElementById('daily-body');
+tb.innerHTML='';
+students.forEach(s=>{
+const tr=document.createElement('tr');
+tr.className='border-b border-slate-100';
+const rec=findRec(s.nisn,currentDay,currentMonth);
+const currentStatus=rec?rec.status:'';
+tr.innerHTML=&lt;td class="p-2 text-center"&gt;${s.no}</td>
+<td class="p-2 font-medium">${s.name}&lt;/td&gt; &lt;td class="p-2 text-center"&gt;${s.jk}</td>
+<td class="p-2 text-slate-500 text-sm">${s.nisn}&lt;/td&gt; &lt;td class="p-2 text-center"&gt; &lt;div class="mark-cell ${statusClass(currentStatus)} cursor-pointer mx-auto" onclick="cycleStatus(this,'${s.nisn}','${currentDay}','${currentMonth}')"&gt;${statusChar(currentStatus)}</div>
+</td>`;
+tb.appendChild(tr);
+});
+updateSummary();
+renderChart();
+}
+
+async function cycleStatus(el,nisn,day,month){
+const status=document.getElementById('daily-save-status');
+status.textContent='Menyimpan...';
+el.style.pointerEvents='none';
+try{
+const rec=findRec(nisn,day,month);
+const student=students.find(s=>s.nisn===nisn);
+const statusCycle=['h','s','i','a'];
+const currentStatus=rec?rec.status:'';
+const currentIdx=statusCycle.indexOf(currentStatus);
+const nextIdx=(currentIdx+1)%statusCycle.length;
+const nextStatus=statusCycle[nextIdx];
+
+if(rec){
+if(nextIdx===0){
+const r=await window.dataSdk.delete(rec);
+if(!r.isOk)throw 0;
+}else{
+rec.status=nextStatus;
+const r=await window.dataSdk.update(rec);
+if(!r.isOk)throw 0;
+}
+}else{
+if(records.length>=999){status.textContent='Batas 999 data tercapai.';el.style.pointerEvents='auto';return;}
+const r=await window.dataSdk.create({student_nisn:nisn,student_name:student.name,date:String(day),status:nextStatus,month:month,year:YEAR_LABEL});
+if(!r.isOk)throw 0;
+}
+status.textContent='Tersimpan ✓';
+setTimeout(()=>status.textContent='',1200);
+}catch(e){
+status.textContent='Gagal menyimpan.';
+}
+el.style.pointerEvents='auto';
+}
+
+function updateSummary(){
+let h=0,i=0,s=0,a=0;
+records.filter(r=>r.month===currentMonth&&r.date===String(currentDay)&&r.year===YEAR_LABEL).forEach(r=>{
+if(r.status==='h')h++;else if(r.status==='i')i++;else if(r.status==='s')s++;else if(r.status==='a')a++;
+});
+document.getElementById('sum-hadir').textContent=h;
+document.getElementById('sum-izin').textContent=i;
+document.getElementById('sum-sakit').textContent=s;
+document.getElementById('sum-alfa').textContent=a;
+}
+function countEffectiveDays(month){
+const holidayDates=holidays.map(h=>{
+const parts=h.d.split(' ');
+const day=parseInt(parts[0]);
+const monthName=parts[1];
+return {day,monthName};
+});
+let effective=0;
+for(let d=1;d<=31;d++){
+const dayOfWeek=new Date(2026,MONTHS.indexOf(month),d).getDay();
+const isWeekend=dayOfWeek===0||dayOfWeek===6;
+const isHoliday=holidayDates.some(h=>h.day===d&&h.monthName===month.slice(0,3));
+if(!isWeekend&&!isHoliday) effective++;
+}
+return effective;
+}
+function renderChart(){
+const el=document.getElementById('chart');
+const data=MONTHS.map(m=>{
+const recs=records.filter(r=>r.month===m&&r.year===YEAR_LABEL);
+const hadir=recs.filter(r=>r.status==='h').length;
+const izin=recs.filter(r=>r.status==='i').length;
+const sakit=recs.filter(r=>r.status==='s').length;
+const alfa=recs.filter(r=>r.status==='a').length;
+const effectiveDays=countEffectiveDays(m);
+const maxAttendance=Math.max(1,students.lengtheffectiveDays);
+const pctHadir=maxAttendance?Math.round(hadir/maxAttendance100):0;
+const pctIzin=maxAttendance?Math.round(izin/maxAttendance100):0;
+const pctSakit=maxAttendance?Math.round(sakit/maxAttendance100):0;
+const pctAlfa=maxAttendance?Math.round(alfa/maxAttendance*100):0;
+return {m,pctHadir,pctIzin,pctSakit,pctAlfa};
+});
+el.innerHTML=data.map(d=>&lt;div class="flex-1 flex flex-col items-end gap-1 h-40"&gt; &lt;div class="w-full flex items-end gap-0.5 h-full"&gt; &lt;div class="flex-1 rounded-t-lg flex flex-col items-center justify-end pb-1" style="height:${Math.max(d.pctHadir,2)}%;background:#10b981;" title="Hadir {d.pctHadir}%</span></div>
+<div class="flex-1 rounded-t-lg flex flex-col items-center justify-end pb-1" style="height:{d.pctIzin}%"><span class="text-[9px] text-white font-semibold">{Math.max(d.pctSakit,2)}%;background:#f59e0b;" title="Sakit {d.pctSakit}%</span></div>
+<div class="flex-1 rounded-t-lg flex flex-col items-center justify-end pb-1" style="height:{d.pctAlfa}%"><span class="text-[9px] text-white font-semibold">{d.m.slice(0,3)}</span>
+</div>`).join('');
+}
+
+// ---- Apresiasi ----
+function computeStarStats(){
+const stats=students.map(s=>{
+let H=0,J=0;
+for(let m of MONTHS){
+for(let d=1;d<=31;d++){
+const rec=findRec(s.nisn,d,m);
+if(rec){ J++; if(rec.status==='h')H++; }
+}
+}
+const pct=J?Math.round(H/J*100):0;
+return {s,H,J,pct};
+});
+const maxPct=Math.max(...stats.map(x=>x.pct),0);
+return stats.filter(x=>maxPct>0&&x.pct===maxPct);
+}
+function renderStarAppreciation(){
+const topStudents=computeStarStats();
+const el=document.getElementById('star-container');
+el.innerHTML=topStudents.map(x=>&lt;div class="flex-1 min-w-[180px] bg-white rounded-2xl p-4 shadow-sm border border-amber-100 text-center"&gt; &lt;div class="text-3xl mb-2"&gt;⭐&lt;/div&gt; &lt;p class="font-semibold text-slate-800"&gt;${x.s.name}</p>
+<p class="text-xs text-slate-500 mb-2">${x.s.nisn}&lt;/p&gt; &lt;div class="flex gap-2 justify-center text-xs"&gt; &lt;span class="px-2 py-1 bg-emerald-100 text-emerald-700 rounded-full"&gt;Hadir: ${x.H}</span>
+<span class="px-2 py-1 bg-blue-100 text-blue-700 rounded-full">${x.pct}%&lt;/span&gt; &lt;/div&gt; &lt;/div>).join('');
+if(topStudents.length===0) el.innerHTML='<p class="text-slate-400 text-sm">Data belum tersedia</p>';
+}
+function updateStudentCounts(){
+const male=students.filter(s=>s.jk==='L').length;
+const female=students.filter(s=>s.jk==='P').length;
+const total=students.length;
+document.getElementById('f-male').value=male;
+document.getElementById('f-female').value=female;
+document.getElementById('f-total').value=total;
+}
+async function fetchPrayerTimes(){
+try{
+const res=await fetch('https://api.aladhan.com/v1/timingsByCity?city=Jambi&country=Indonesia&method=11');
+const data=await res.json();
+const timings=data.data.timings;
+const prayers=['Subuh','Zuhur','Ashar','Maghrib','Isha'];
+const times=[timings.Fajr,timings.Dhuhr,timings.Asr,timings.Maghrib,timings.Isha];
+const el=document.getElementById('prayer-times');
+el.innerHTML=times.map((t,i)=>&lt;div class="p-3 rounded-lg bg-gradient-to-br from-blue-50 to-indigo-50 border border-blue-200"&gt; &lt;p class="font-semibold text-indigo-700 text-sm"&gt;${prayers[i]}</p>
+<p class="text-lg font-bold text-indigo-900">${t}&lt;/p&gt; &lt;/div>).join('');
+}catch(e){
+const el=document.getElementById('prayer-times');
+el.innerHTML='<p class="text-slate-400 text-xs col-span-5">Tidak dapat memuat jadwal salat</p>';
+}
+}
+function isWeekend(dayNum){
+const now=new Date();
+const y=now.getFullYear(), m=now.getMonth();
+const dayOfWeek=new Date(y,m,dayNum).getDay();
+return dayOfWeek===0||dayOfWeek===6;
+}
+function isHoliday(dayNum,month){
+const holidayDates=holidays.map(h=>{
+const parts=h.d.split(' ');
+const day=parseInt(parts[0]);
+const monthName=parts[1];
+return {day,monthName};
+});
+return holidayDates.some(h=>h.day===dayNum&&h.monthName===month.slice(0,3));
+}
+function renderRecap(){
+const month=document.getElementById('r-month').value||MONTHS[0];
+const head=document.getElementById('recap-head');
+const body=document.getElementById('recap-body');
+let h='<tr style="background:#f1f5f9;">';
+h+='<th class="border border-slate-200 p-1">No</th><th class="border border-slate-200 p-1">NISN</th><th class="border border-slate-200 p-1 text-left">Nama</th><th class="border border-slate-200 p-1">JK</th>';
+for(let d=1;d<=31;d++){
+const bgStyle=(isWeekend(d)||isHoliday(d,month))?'background:#fecaca;':'';
+h+=<th class="border border-slate-200 p-1 w-6" style="${bgStyle}">${d}&lt;/th>;
+}
+h+='<th class="border border-slate-200 p-1 bg-amber-50">S</th><th class="border border-slate-200 p-1 bg-blue-50">I</th><th class="border border-slate-200 p-1 bg-red-50">A</th><th class="border border-slate-200 p-1 bg-emerald-50">J</th><th class="border border-slate-200 p-1">Hadir</th><th class="border border-slate-200 p-1">%</th><th class="border border-slate-200 p-1">⭐</th></tr>';
+head.innerHTML=h;
+
+const stats=students.map(s=>{
+let S=0,I=0,A=0,H=0;
+const cells=[];
+for(let d=1;d<=31;d++){
+const rec=findRec(s.nisn,d,month);
+const st=rec?rec.status:'';
+cells.push(st);
+if(st==='h')H++;else if(st==='s')S++;else if(st==='i')I++;else if(st==='a')A++;
+}
+const filled=H+S+I+A;
+const pct=filled?Math.round(H/filled*100):0;
+return {s,S,I,A,J:filled,H,pct,cells};
+});
+const maxPct=Math.max(...stats.map(x=>x.pct),0);
+body.innerHTML=stats.map(x=>{
+let row=<tr&gt;&lt;td class="border border-slate-200 p-1 text-center"&gt;${x.s.no}</td><td class="border border-slate-200 p-1 text-center text-slate-400">${x.s.nisn}&lt;/td&gt;&lt;td class="border border-slate-200 p-1"&gt;${x.s.name}</td><td class="border border-slate-200 p-1 text-center">${x.s.jk}&lt;/td>;
+x.cells.forEach((st,idx)=>{
+const bgStyle=(isWeekend(idx+1)||isHoliday(idx+1,month))?'background:#fecaca;':'';
+row+=<td class="border border-slate-200 p-1 text-center" style="${bgStyle}">${st?statusChar(st):''}&lt;/td>;
+});
+const star=(maxPct>0&&x.pct===maxPct)?'⭐':'';
+const notPresent=x.S+x.I+x.A;
+row+=<td class="border border-slate-200 p-1 text-center bg-amber-50"&gt;${x.S}</td><td class="border border-slate-200 p-1 text-center bg-blue-50">${x.I}&lt;/td&gt;&lt;td class="border border-slate-200 p-1 text-center bg-red-50"&gt;${x.A}</td><td class="border border-slate-200 p-1 text-center bg-emerald-50">${notPresent}&lt;/td&gt;&lt;td class="border border-slate-200 p-1 text-center font-semibold"&gt;${x.H}</td><td class="border border-slate-200 p-1 text-center">${x.pct}%&lt;/td&gt;&lt;td class="border border-slate-200 p-1 text-center"&gt;${star}</td></tr>; return row; }).join(''); } function downloadCSV(){ const month=document.getElementById('r-month').value||MONTHS[0]; let rows=[]; let header=['No','NISN','Nama','JK']; for(let d=1;d&lt;=31;d++)header.push(d); header.push('S','I','A','J','Hadir','Persen'); rows.push(header.join(',')); students.forEach(s=&gt;{ let S=0,I=0,A=0,H=0,line=[s.no,s.nisn,'"'+s.name+'"',s.jk]; for(let d=1;d&lt;=31;d++){ const rec=findRec(s.nisn,d,month);const st=rec?rec.status:''; line.push(st?statusChar(st):''); if(st==='h')H++;else if(st==='s')S++;else if(st==='i')I++;else if(st==='a')A++; } const J=H+S+I+A;const pct=J?Math.round(H/J*100):0; line.push(S,I,A,J,H,pct+'%'); rows.push(line.join(',')); }); const blob=new Blob([rows.join('\n')],{type:'text/csv'}); const url=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url;a.download=Rekap_Absensi_${month}_${YEAR_LABEL.replace('/','-')}.csv`;
+a.click();URL.revokeObjectURL(url);
+}
+
+// ---- init ----
+document.addEventListener('DOMContentLoaded',()=>{
+lucide.createIcons();
+fillMonthSelects();
+renderCalendar();
+renderHolidays();
+renderSchedule();
+renderDaily();
+renderRecap();
+renderStarAppreciation();
+updateStudentCounts();
+fetchPrayerTimes();
+document.getElementById('d-month').addEventListener('change',e=>{currentMonth=e.target.value;renderDaily();});
+document.getElementById('d-day').addEventListener('change',e=>{currentDay=e.target.value;renderDaily();});
+document.getElementById('r-month').addEventListener('change',renderRecap);
+['f-male','f-female','f-total'].forEach(id=>{
+document.getElementById(id).addEventListener('change',()=>{});
+});
+
+const handler={onDataChanged(data){
+records=data;
+updateStudentCounts();
+renderDaily();
+renderRecap();
+renderChart();
+renderStarAppreciation();
+}};
+window.dataSdk.init(handler);
+});
+</script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF`$cv$params={r:'a146341222a56d1b',t:'MTc4MjkxNzIyMC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
